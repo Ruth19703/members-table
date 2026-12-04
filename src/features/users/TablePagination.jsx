@@ -32,18 +32,25 @@ function TablePagination({ page, totalPages, onPageChange }) {
     return null;
   }
 
+  const buttonBase =
+    "min-h-10 rounded-xl border px-3 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6246] disabled:cursor-not-allowed disabled:opacity-40";
+
+  const navigationButton =
+    `${buttonBase} border-[#E4D7C9] bg-[#FFFCF8] text-[#493326] hover:bg-[#F3E9DC]`;
+
   return (
     <nav
       aria-label="Members table pagination"
-      className="mt-6 flex flex-wrap items-center justify-center gap-2"
+      className="mt-7 flex flex-wrap items-center justify-center gap-2"
     >
       {/* Previous button */}
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-blue-600"
+        className={`${navigationButton} px-4`}
       >
+        <span aria-hidden="true" className="mr-1">←</span>
         Previous
       </button>
 
@@ -52,7 +59,7 @@ function TablePagination({ page, totalPages, onPageChange }) {
         pageNumber === "..." ? (
           <span
             key={`ellipsis-${index}`}
-            className="px-2 text-slate-500"
+            className="px-2 text-[#A8998A]"
             aria-hidden="true"
           >
             ...
@@ -64,10 +71,10 @@ function TablePagination({ page, totalPages, onPageChange }) {
             onClick={() => onPageChange(pageNumber)}
             aria-label={`Go to page ${pageNumber}`}
             aria-current={page === pageNumber ? "page" : undefined}
-            className={`min-w-10 rounded-lg border px-3 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-blue-600 ${
+            className={`${buttonBase} min-w-10 ${
               page === pageNumber
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-300 text-slate-700 hover:bg-slate-100"
+                ? "border-[#493326] bg-[#493326] text-white shadow-sm"
+                : "border-[#E4D7C9] bg-[#FFFCF8] text-[#493326] hover:bg-[#F3E9DC]"
             }`}
           >
             {pageNumber}
@@ -80,9 +87,10 @@ function TablePagination({ page, totalPages, onPageChange }) {
         type="button"
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
-        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-blue-600"
+        className={`${navigationButton} px-4`}
       >
         Next
+        <span aria-hidden="true" className="ml-1">→</span>
       </button>
     </nav>
   );

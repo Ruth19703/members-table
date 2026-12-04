@@ -1,16 +1,19 @@
 
 function EmptyState({ onClear }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-12 text-center">
-      <div className="mb-4 text-4xl" aria-hidden="true">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E9DED1] bg-[#FAF7F2] px-6 py-12 text-center">
+      <div
+        className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F1E8DC] text-3xl"
+        aria-hidden="true"
+      >
         🔍
       </div>
 
-      <h2 className="mb-2 text-lg font-semibold text-slate-800">
+      <h2 className="mb-2 text-lg font-bold text-[#493326]">
         No members found
       </h2>
 
-      <p className="mb-5 max-w-md text-sm text-slate-500">
+      <p className="mb-5 max-w-md text-sm leading-6 text-[#806F60]">
         We couldn't find any members matching your search or filters.
         Try changing your search or clearing your filters.
       </p>
@@ -18,7 +21,7 @@ function EmptyState({ onClear }) {
       <button
         type="button"
         onClick={onClear}
-        className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className="rounded-xl bg-[#493326] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#654832] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6246]"
       >
         Clear Search and Filters
       </button>
