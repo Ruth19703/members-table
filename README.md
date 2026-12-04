@@ -127,6 +127,10 @@ The API provides user records used to demonstrate pagination, searching, filteri
 - Team Member 1: [Add name]
 - Team Member 2: [Add name]
 
-## 10. Project Status
+## Deployment
 
-Core features are being implemented and tested. Additional improvements and final deployment will be documented as the project progresses.
+The application is deployed on Vercel.
+
+**Live Application:** https://members-table-gibx.vercel.app/
+
+
